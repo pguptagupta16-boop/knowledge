@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Vault ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080812;--card:#10101E;--card2:#181830;--border:rgba(255,255,255,.08);--text:#F0F0FF;--muted:#6B6B90;--accent:#845EF7;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 15% 15%,rgba(132,94,247,.12) 0%,transparent 65%),radial-gradient(ellipse 60% 60% at 85% 85%,rgba(255,107,107,.09) 0%,transparent 65%),radial-gradient(ellipse 50% 70% at 60% 5%,rgba(32,201,151,.06) 0%,transparent 65%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:18px}
+header{text-align:center;padding:28px 16px 18px}
+h1.logo{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,2.9rem);font-weight:800;background:linear-gradient(135deg,#FF6B6B,#845EF7,#51CF66,#FF922B);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gs 8s infinite}
+header p{color:var(--muted);margin-top:5px;font-size:.88rem}
+@keyframes gs{0%,100%{background-position:0%}50%{background-position:100%}}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pi{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-bottom:18px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;text-align:center}
+.sn{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800}
+.sl{font-size:.66rem;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.tb{padding:9px 16px;border-radius:50px;border:1.5px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-family:'Outfit',sans-serif;font-size:.83rem;font-weight:500;transition:all .2s;display:flex;align-items:center;gap:5px}
+.tb.active{background:linear-gradient(135deg,#845EF7,#FF6B6B);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(132,94,247,.4)}
+.sec{animation:fu .32s ease}.sec.hidden{display:none!important}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px}
+.card h2{font-family:'Syne',sans-serif;font-size:1.15rem;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+label.lbl{font-size:.7rem;color:var(--muted);font-weight:600;text-transform:uppercase}
+input,textarea,select{background:var(--card2);border:1.5px solid var(--border);border-radius:10px;color:var(--text);padding:10px 13px;font-family:'Outfit',sans-serif;font-size:.9rem;width:100%;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(132,94,247,.13)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:7px;margin-bottom:16px}
+.mb{padding:12px 6px;border-radius:13px;border:2px solid var(--border);background:var(--card2);color:var(--muted);cursor:pointer;font-size:.76rem;font-weight:600;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:5px}
+.mb.active{border-color:var(--accent);background:rgba(132,94,247,.13);color:#fff}
+.btn{background:linear-gradient(135deg,#845EF7,#FF6B6B);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(132,94,247,.38)}
+.btn2{background:var(--card2);color:var(--text);border:1.5px solid var(--border);border-radius:10px;padding:8px 16px;font-size:.84rem;font-weight:500;cursor:pointer;transition:all .18s}
+.atags{background:var(--card2);border:1px solid var(--border);border-radius:11px;padding:11px;margin-top:7px}
+.atags h4{font-size:.66rem;color:var(--muted);margin-bottom:7px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+.atag{padding:6px 12px;border-radius:50px;font-size:.73rem;font-weight:600;cursor:pointer;border:2px solid;opacity:.7;transition:all .18s}
+.atag:hover{opacity:1;transform:scale(1.05)}
+.atag.sel{opacity:1;font-weight:700;box-shadow:0 0 8px currentColor}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:13px}
+.ec{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:all .25s;animation:pi .32s ease;cursor:pointer}
+.ec:hover{transform:translateY(-3px);box-shadow:0 10px 34px rgba(0,0,0,.3)}
+.ec-visual{width:100%;height:140px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(132,94,247,.1),rgba(255,107,107,.05))}
+.ec-body{padding:14px}
+.badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.66rem;font-weight:700}
+.ec-title{font-family:'Syne',sans-serif;font-size:.95rem;margin:8px 0 5px}
+.ec-text{font-size:.78rem;color:#A0A0C8;margin:8px 0}
+.et{background:rgba(255,255,255,.06);padding:3px 8px;border-radius:50px;font-size:.65rem;color:var(--muted);margin:2px;display:inline-block}
+.sbox{position:relative;margin-bottom:13px}
+.sbox input{padding-left:38px}
+.si{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.tag-filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.tfilter{padding:6px 12px;border-radius:50px;font-size:.71rem;font-weight:600;cursor:pointer;border:2px solid var(--border);background:var(--card2);color:var(--muted);transition:all .18s}
+.tfilter.active{border-color:var(--accent);background:rgba(132,94,247,.15);color:var(--accent)}
+.qz-wrap{max-width:580px;margin:0 auto}
+.qz-score{display:flex;gap:15px;justify-content:center;margin-bottom:18px}
+.qs-box{text-align:center}
+.qs-n{font-family:'Syne',sans-serif;font-size:1.85rem;font-weight:800}
+.qs-l{font-size:.66rem;color:var(--muted)}
+.qz-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;text-align:center;animation:pi .32s ease}
+.qz-q{font-family:'Syne',sans-serif;font-size:1.1rem;line-height:1.45;margin-bottom:20px}
+.qz-opts{display:flex;flex-direction:column;gap:8px}
+.qo{padding:12px 15px;border-radius:11px;border:2px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer;font-size:.88rem;transition:all .18s;text-align:left}
+.qo:hover:not(.disabled){border-color:var(--accent);background:rgba(132,94,247,.09)}
+.qo.ok{border-color:#51CF66;background:rgba(81,207,102,.13)}
+.qo.wrong{border-color:#FF6B6B;background:rgba(255,107,107,.13)}
+.qo.disabled{cursor:not-allowed;opacity:.6}
+.qfeedback{margin-top:12px;font-size:.9rem;font-weight:600}
+.fc-wrap{max-width:500px;margin:0 auto;perspective:900px}
+.fc{width:100%;min-height:250px;position:relative;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden}
+.fc-back{transform:rotateY(180deg)}
+.fc-q{font-family:'Syne',sans-serif;font-size:1.2rem;line-height:1.4}
+.fc-a{font-size:.88rem;line-height:1.65;color:#B0B0D8}
+.fc-ctrl{display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;right:22px;background:linear-gradient(135deg,#845EF7,#FF6B6B);color:#fff;padding:10px 16px;border-radius:11px;font-weight:600;font-size:.82rem;z-index:9999;transform:translateY(70px);opacity:0;transition:all .32s}
+.toast.show{transform:translateY(0);opacity:1}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal-bg.hidden{display:none}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;max-width:620px;width:100%;max-height:88vh;overflow-y:auto;animation:pi .28s ease;position:relative}
+.mc{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.viz-selector{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;padding:10px;background:var(--card2);border-radius:10px}
+.viz-opt{padding:6px 12px;border-radius:8px;border:2px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.7rem;font-weight:600;transition:all .18s}
+.viz-opt.active{border-color:var(--accent);background:rgba(132,94,247,.15);color:var(--accent);box-shadow:0 0 8px rgba(132,94,247,.3)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2a2a48;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="logo">✨ Knowledge Vault</h1>
+  <p>Smart Learning with AI Auto-Tags & Visual Generation 💡</p>
+</header>
+<div class="stats">
+  <div class="sc"><div class="sn" id="sTotal">0</div><div class="sl">Total</div></div>
+  <div class="sc"><div class="sn" id="sToday">0</div><div class="sl">Today</div></div>
+  <div class="sc"><div class="sn" id="sCats">0</div><div class="sl">Categories</div></div>
+  <div class="sc"><div class="sn" id="sQuiz">—</div><div class="sl">Quiz Score</div></div>
+</div>
+<div class="tabs">
+  <button class="tb active" id="tab-add" onclick="showTab('add')">✍️ Add</button>
+  <button class="tb" id="tab-explore" onclick="showTab('explore')">🔍 Explore</button>
+  <button class="tb" id="tab-flash" onclick="showTab('flash')">🎴 Cards</button>
+  <button class="tb" id="tab-quiz" onclick="showTab('quiz')">🎲 Quiz</button>
+</div>
+
+<!-- ADD LEARNING -->
+<div class="sec" id="sec-add">
+  <div class="card">
+    <h2>📝 Add Learning</h2>
+    <div class="modes">
+      <div class="mb active" id="mode-text" onclick="setMode('text')"><span style="font-size:1.5rem">✍️</span>Text</div>
+      <div class="mb" id="mode-voice" onclick="setMode('voice')"><span style="font-size:1.5rem">🎙️</span>Voice</div>
+      <div class="mb" id="mode-audio" onclick="setMode('audio')"><span style="font-size:1.5rem">🔊</span>Audio</div>
+      <div class="mb" id="mode-article" onclick="setMode('article')"><span style="font-size:1.5rem">🔗</span>Article</div>
+    </div>
+
+    <div id="inp-text">
+      <div class="fg"><label class="lbl">Title</label><input type="text" id="entryTitle" placeholder="e.g. Compound Interest"></div>
+      <div class="fg"><label class="lbl">Learning</label><textarea id="entryContent" rows="6" placeholder="Write your learning..." oninput="autoGenerateTags()"></textarea></div>
+    </div>
+
+    <div id="inp-voice" class="hidden">
+      <div style="text-align:center;padding:20px">
+        <button class="mb" style="width:80px;height:80px;margin:0 auto;display:flex;flex-direction:column" onclick="toggleVoice()">
+          <span style="font-size:2rem">🎙️</span>
+        </button>
+        <p id="recStatus" style="color:var(--muted);margin-top:10px;font-size:.85rem">Tap to record</p>
+        <p id="recTime" style="color:var(--accent);font-weight:700;margin:5px 0"></p>
+        <textarea id="voiceText" rows="5" placeholder="Recorded text..." oninput="autoGenerateTags()"></textarea>
+      </div>
+    </div>
+
+    <div id="inp-audio" class="hidden">
+      <div style="text-align:center;padding:20px">
+        <input type="file" id="audioFile" accept="audio/*" style="display:none">
+        <button class="btn2" onclick="document.getElementById('audioFile').click()">📤 Upload Audio</button>
+        <textarea id="audioNotes" rows="5" placeholder="Notes..." oninput="autoGenerateTags()" style="margin-top:15px"></textarea>
+      </div>
+    </div>
+
+    <div id="inp-article" class="hidden">
+      <div style="text-align:center;padding:20px">
+        <div style="font-size:1.5rem;margin-bottom:10px">🔗</div>
+        <input type="url" id="linkUrl" placeholder="https://..." style="margin-bottom:10px">
+        <button class="btn" onclick="openLink()">🌐 Open</button>
+        <textarea id="linkNotes" rows="5" placeholder="Notes..." oninput="autoGenerateTags()" style="margin-top:15px"></textarea>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="fg"><label class="lbl">Category</label>
+        <select id="entryCat">
+          <option value="Finance">💰 Finance</option>
+          <option value="Health">🌿 Health</option>
+          <option value="History">🏛️ History</option>
+          <option value="GK">🌍 GK</option>
+          <option value="Science">🔬 Science</option>
+          <option value="Tech">💻 Tech</option>
+          <option value="Other">✨ Other</option>
+        </select>
+      </div>
+
+      <div id="aiTagsBox" class="hidden">
+        <div class="atags">
+          <h4>🤖 AI Suggested Tags</h4>
+          <div class="tag-cloud" id="tagCloud"></div>
+        </div>
+      </div>
+
+      <div class="fg"><label class="lbl">Tags</label><input type="text" id="entryTags" placeholder="money, invest"></div>
+      <div class="fg"><label class="lbl">Source</label><input type="text" id="entrySource" placeholder="Book, podcast..."></div>
+
+      <div style="margin:15px 0">
+        <label class="lbl">Visualization</label>
+        <div class="viz-selector">
+          <div class="viz-opt active" onclick="setViz(this,'auto')">⚙️ Auto</div>
+          <div class="viz-opt" onclick="setViz(this,'timeline')">📅 Timeline</div>
+          <div class="viz-opt" onclick="setViz(this,'flowchart')">➡️ Flow</div>
+          <div class="viz-opt" onclick="setViz(this,'mindmap')">🧠 Mind</div>
+          <div class="viz-opt" onclick="setViz(this,'stats')">📊 Stats</div>
+          <div class="viz-opt" onclick="setViz(this,'quote')">💬 Quote</div>
+          <div class="viz-opt" onclick="setViz(this,'list')">📝 List</div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="addEntry()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPLORE -->
+<div class="sec hidden" id="sec-explore">
+  <div class="sbox"><span class="si">🔍</span><input type="text" id="searchInput" placeholder="Search..." oninput="renderEntries()"></div>
+  <div style="font-size:.7rem;color:var(--muted);margin-bottom:8px;font-weight:600">Filter Tags</div>
+  <div class="tag-filters" id="tagFilterContainer"></div>
+  <div class="egrid" id="entriesGrid"></div>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="sec hidden" id="sec-flash">
+  <div style="text-align:center;margin-bottom:18px">
+    <p style="color:var(--muted);font-size:.82rem;margin-bottom:11px">Tap to flip</p>
+    <button class="btn" onclick="nextCard()">🔀 Next</button>
+  </div>
+  <div class="fc-wrap">
+    <div class="fc" id="fcCard" onclick="flipCard()">
+      <div class="fc-face"><div style="font-size:.7rem;color:var(--muted);margin-bottom:10px">📖</div><div class="fc-q" id="fcQ">Add learning!</div></div>
+      <div class="fc-face fc-back"><div style="font-size:.7rem;color:var(--muted);margin-bottom:10px">💡</div><div class="fc-a" id="fcA"></div></div>
+    </div>
+  </div>
+  <div class="fc-ctrl">
+    <button class="btn2" onclick="rateCard('hard')">😅 Hard</button>
+    <button class="btn2" onclick="rateCard('ok')">🤔 Ok</button>
+    <button class="btn2" onclick="rateCard('easy')">😊 Easy</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="sec hidden" id="sec-quiz">
+  <div class="qz-wrap">
+    <div class="qz-score">
+      <div class="qs-box"><div class="qs-n" id="qRight" style="color:#51CF66">0</div><div class="qs-l">Correct</div></div>
+      <div class="qs-box"><div class="qs-n" id="qTotal" style="color:#845EF7">0</div><div class="qs-l">Total</div></div>
+      <div class="qs-box"><div class="qs-n" id="qPct" style="color:#FF922B">—</div><div class="qs-l">Score %</div></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px">
+      <button class="btn" onclick="startQuiz()">🎲 Start Quiz</button>
+      <button class="btn2" onclick="resetQuiz()">🔄 Reset</button>
+    </div>
+    <div id="quizArea"></div>
+  </div>
+</div>
+
+</div>
+
+<div class="modal-bg hidden" id="modalBg" onclick="closeModal(event)">
+  <div class="modal"><button class="mc" onclick="closeModalDirect()">✕</button><div id="modalBody"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS={Finance:{c:'#FF6B6B',e:'💰'},Health:{c:'#51CF66',e:'🌿'},History:{c:'#845EF7',e:'🏛️'},GK:{c:'#FF922B',e:'🌍'},Science:{c:'#339AF0',e:'🔬'},Tech:{c:'#20C997',e:'💻'},Other:{c:'#ADB5BD',e:'✨'}};
+
+const KEYWORDS={
+  Finance:['money','invest','stock','interest','compound','bank','loan','tax','profit','budget','savings','finance','emi','dividend','equity','debt','mutual','crypto'],
+  Health:['health','fitness','exercise','diet','sleep','mental','yoga','meditation','vitamin','nutrition','gym','workout','stress','cure','remedy','immunity'],
+  History:['history','war','king','empire','mughal','british','revolution','ancient','medieval','battle','era','civilization'],
+  GK:['country','capital','world','geography','politics','government','law','parliament','news','sports','olympics'],
+  Science:['science','physics','chemistry','biology','atom','cell','dna','evolution','gravity','energy','planet','space'],
+  Tech:['technology','code','programming','software','ai','data','algorithm','database','app','website','python']
+};
+
+let entries=JSON.parse(localStorage.getItem('kv_entries')||'[]');
+let quiz={correct:0,total:0};
+let mode='text',selectedViz='auto',voiceRec=null,voiceOn=false,voiceSec=0,voiceTimer=null;
+let fcCurrent=null,quizCurrent=null,quizAnswered=false;
+let allTags=new Set(),activeTagFilter=null;
+
+function save(){localStorage.setItem('kv_entries',JSON.stringify(entries));}
+function saveQuiz(){localStorage.setItem('kv_quiz',JSON.stringify(quiz));}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+
+function showTab(n){
+  ['add','explore','flash','quiz'].forEach(t=>{
+    document.getElementById('sec-'+t).classList.add('hidden');
+    document.getElementById('tab-'+t).classList.remove('active');
+  });
+  document.getElementById('sec-'+n).classList.remove('hidden');
+  document.getElementById('tab-'+n).classList.add('active');
+  if(n==='explore'){buildTagFilters();renderEntries();}
+  if(n==='quiz')updateQScore();
+  if(n==='flash')nextCard();
+}
+
+function setMode(m){
+  ['text','voice','audio','article'].forEach(x=>{
+    document.getElementById('inp-'+x).classList.add('hidden');
+    document.getElementById('mode-'+x).classList.remove('active');
+  });
+  document.getElementById('inp-'+m).classList.remove('hidden');
+  document.getElementById('mode-'+m).classList.add('active');
+  mode=m;
+  if(m!=='voice'&&voiceOn)stopVoice();
+}
+
+function setViz(el,v){
+  document.querySelectorAll('.viz-opt').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');
+  selectedViz=v;
+}
+
+function autoGenerateTags(){
+  const content=getContent();
+  if(!content){document.getElementById('aiTagsBox').classList.add('hidden');return;}
+  const tags=new Set();
+  const low=content.toLowerCase();
+  Object.entries(KEYWORDS).forEach(([cat,kws])=>{
+    kws.forEach(kw=>{if(low.includes(kw))tags.add(kw);});
+  });
+  if(tags.size===0){document.getElementById('aiTagsBox').classList.add('hidden');return;}
+  document.getElementById('aiTagsBox').classList.remove('hidden');
+  const colors=['#FF6B6B','#51CF66','#845EF7','#FF922B','#339AF0','#20C997'];
+  document.getElementById('tagCloud').innerHTML=Array.from(tags).slice(0,8).map((t,i)=>{
+    const c=colors[i%colors.length];
+    return `<span class="atag" style="border-color:${c};color:${c};background:${c}22" onclick="toggleTag(this,'${t}')">${t}</span>`;
+  }).join('');
+}
+
+function toggleTag(el,tag){
+  el.classList.toggle('sel');
+  const inp=document.getElementById('entryTags');
+  let tags=inp.value.split(',').map(x=>x.trim()).filter(Boolean);
+  if(el.classList.contains('sel')){if(!tags.includes(tag))tags.push(tag);}
+  else{tags=tags.filter(x=>x!==tag);}
+  inp.value=tags.join(', ');
+}
+
+function getContent(){
+  if(mode==='text')return document.getElementById('entryContent').value.trim();
+  if(mode==='voice')return document.getElementById('voiceText').value.trim();
+  if(mode==='audio')return document.getElementById('audioNotes').value.trim();
+  if(mode==='article')return document.getElementById('linkNotes').value.trim();
+  return '';
+}
+
+function toggleVoice(){
+  if(voiceOn){stopVoice();return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('⚠️ Use Chrome or Edge');return;}
+  voiceRec=new SR();
+  voiceRec.continuous=true;
+  voiceRec.interimResults=true;
+  voiceRec.lang='en-IN';
+  let final='';
+  voiceRec.onresult=e=>{
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)final+=e.results[i][0].transcript+' ';
+      else interim+=e.results[i][0].transcript;
+    }
+    document.getElementById('voiceText').value=final+interim;
+    autoGenerateTags();
+  };
+  voiceRec.onerror=()=>{stopVoice();};
+  voiceRec.start();
+  voiceOn=true;
+  document.getElementById('recStatus').textContent='🔴 Listening...';
+  voiceSec=0;
+  voiceTimer=setInterval(()=>{
+    voiceSec++;
+    const m=Math.floor(voiceSec/60),s=voiceSec%60;
+    document.getElementById('recTime').textContent=m+':'+(s<10?'0':'')+s;
+  },1000);
+}
+
+function stopVoice(){
+  if(voiceRec)voiceRec.abort();
+  voiceOn=false;
+  clearInterval(voiceTimer);
+  document.getElementById('recStatus').textContent='Tap to record';
+  document.getElementById('recTime').textContent='';
+}
+
+function openLink(){
+  const url=document.getElementById('linkUrl').value.trim();
+  if(!url){toast('⚠️ Enter URL');return;}
+  window.open(url,'_blank');
+}
+
+function addEntry(){
+  const title=document.getElementById('entryTitle').value.trim();
+  const content=get
